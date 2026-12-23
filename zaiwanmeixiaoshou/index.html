@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>完美小受养成系统_角色互动玩法_沉浸式剧情养成</title>
+<meta name="description" content="完美小受养成系统是一款融合角色塑造、剧情互动与成长养成的沉浸式体验系统，提供角色设定、剧情分支、互动玩法和社区共创。">
+<meta name="keywords" content="完美小受养成系统,角色互动玩法,沉浸式剧情养成">
+<link rel="canonical" href="https://example.com/wanmei-xiaoshou-yangcheng-xitong/">
+<meta property="og:title" content="完美小受养成系统_角色互动玩法_沉浸式剧情养成">
+<meta property="og:description" content="完美小受养成系统是一款融合角色塑造、剧情互动与成长养成的沉浸式体验系统，提供角色设定、剧情分支、互动玩法和社区共创。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#5b4b8a;
+  --brand-2:#8a6fb8;
+  --brand-3:#c9b8e8;
+  --accent:#e08a9b;
+  --accent-2:#f6d3dc;
+  --ink:#221d2e;
+  --ink-2:#4a4358;
+  --muted:#7a7288;
+  --bg:#f7f5fb;
+  --bg-2:#ece8f5;
+  --card:#ffffff;
+  --line:#e2dcf0;
+  --ok:#3f8f7a;
+  --warn:#c9743a;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(72, 52, 120, .10);
+  --shadow-2:0 18px 50px rgba(72, 52, 120, .16);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.85;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent-2);color:var(--ink)}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(247,245,251,.92);
+  backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:var(--maxw);margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.55rem;
+  white-space:nowrap;
+}
+.logo-mark{
+  width:34px;height:34px;flex:0 0 34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(91,75,138,.35);
+}
+.nav{margin-left:auto}
+.nav ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-2);font-size:.93rem;font-weight:600;transition:.22s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--bg-2);color:var(--brand)}
+.nav a.active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:.5rem .7rem;cursor:pointer;color:var(--brand);font-weight:700;
+}
+.nav-toggle:hover{background:var(--bg-2)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;
+  border:0;border-radius:999px;padding:.72rem 1.35rem;font-size:.95rem;font-weight:700;
+  font-family:inherit;transition:.22s;line-height:1.2;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 22px rgba(91,75,138,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(91,75,138,.36);color:#fff}
+.btn-ghost{background:var(--card);color:var(--brand);border:1.5px solid var(--brand-3)}
+.btn-ghost:hover{background:var(--bg-2);transform:translateY(-2px)}
+.btn-accent{background:linear-gradient(135deg,var(--accent),#c96b80);color:#fff;box-shadow:0 8px 22px rgba(224,138,155,.34)}
+.btn-accent:hover{transform:translateY(-2px);color:#fff}
+.btn.sm{padding:.5rem .95rem;font-size:.85rem}
+.btn[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* Layout */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.2rem}
+section{padding:4.2rem 0}
+.section-head{max-width:760px;margin:0 auto 2.2rem;text-align:center}
+.section-tag{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:2px;
+  color:var(--brand);background:var(--bg-2);padding:.28rem .9rem;border-radius:999px;margin-bottom:.8rem;
+}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6rem}
+h1{font-size:clamp(1.7rem,4.4vw,2.75rem);font-weight:850;letter-spacing:.5px}
+h2{font-size:clamp(1.4rem,3.2vw,2rem);font-weight:800}
+h3{font-size:1.12rem;font-weight:800}
+p{margin:0 0 1rem;color:var(--ink-2)}
+.lead{font-size:1.06rem;color:var(--ink-2)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1000px 500px at 12% -10%, rgba(201,184,232,.7), transparent 60%),
+    radial-gradient(900px 460px at 92% 8%, rgba(246,211,220,.75), transparent 62%),
+    linear-gradient(180deg,#fbfaff,#f2eefb);
+  padding:3.6rem 0 4.4rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.6rem;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;
+  background:#fff;border:1px solid var(--brand-3);color:var(--brand);
+  padding:.35rem .85rem;border-radius:999px;margin-bottom:1.1rem;
+  box-shadow:var(--shadow);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(63,143,122,.16)}
+.hero h1 em{font-style:normal;color:var(--brand);position:relative}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:.08em;height:.38em;z-index:-1;
+  background:linear-gradient(90deg,var(--accent-2),var(--brand-3));border-radius:4px;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.5rem 0 1.2rem}
+.hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap;margin-top:1.4rem;padding-top:1.4rem;border-top:1px dashed var(--brand-3)}
+.stat b{display:block;font-size:1.5rem;color:var(--brand);font-weight:850;line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+.hero-visual{position:relative}
+.hero-card{
+  background:var(--card);border-radius:24px;padding:1.1rem;box-shadow:var(--shadow-2);
+  border:1px solid var(--line);transform:rotate(-1.2deg);
+}
+.hero-card img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.float-chip{
+  position:absolute;background:#fff;border-radius:14px;padding:.55rem .9rem;
+  box-shadow:var(--shadow-2);border:1px solid var(--line);font-size:.82rem;font-weight:700;
+  color:var(--brand);display:flex;align-items:center;gap:.45rem;
+}
+.chip-a{top:-14px;left:-10px}
+.chip-b{bottom:-16px;right:-6px;color:var(--accent)}
+
+/* 数据条 */
+.metrics{background:linear-gradient(135deg,var(--brand),#4a3c73);color:#fff;padding:2.4rem 0}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center}
+.metrics b{display:block;font-size:clamp(1.4rem,3vw,2rem);font-weight:850}
+.metrics span{font-size:.86rem;color:#e6dff5}
+
+/* Cards */
+.cards{display:grid;gap:1.4rem;grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);transition:.28s;position:relative;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0 auto auto 0;width:100%;height:4px;
+  background:linear-gradient(90deg,var(--brand),var(--accent));opacity:0;transition:.28s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-2);border-color:var(--brand-3)}
+.card:hover::before{opacity:1}
+.card-ico{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:var(--bg-2);color:var(--brand);font-size:1.4rem;margin-bottom:.9rem;font-weight:800;
+}
+.card p{margin-bottom:.6rem;font-size:.95rem}
+.kv{font-size:.85rem;color:var(--muted)}
+.tagrow{display:flex;gap:.4rem;flex-wrap:wrap}
+.tag{font-size:.76rem;font-weight:700;background:var(--bg-2);color:var(--brand);padding:.2rem .6rem;border-radius:999px}
+
+/* 筛选 */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;
+  margin-bottom:1.8rem;
+}
+.field{
+  display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:.4rem .95rem;box-shadow:var(--shadow);
+}
+.field input,.field select{
+  border:0;outline:0;font-family:inherit;font-size:.92rem;background:transparent;color:var(--ink);
+  padding:.25rem 0;min-width:8.5rem;
+}
+.chip-filter{
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);
+  border-radius:999px;padding:.45rem 1rem;font-size:.88rem;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:.2s;
+}
+.chip-filter:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip-filter.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.story{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:.28s;display:flex;flex-direction:column;
+}
+.story:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
+.story-thumb{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--bg-2)}
+.story-thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.story:hover .story-thumb img{transform:scale(1.06)}
+.story-body{padding:1.1rem 1.2rem 1.25rem;flex:1;display:flex;flex-direction:column;gap:.6rem}
+.story-body h3{margin:0;font-size:1.05rem}
+.story-body p{font-size:.92rem;margin:0}
+.story-meta{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.actions{margin-left:auto;display:flex;gap:.45rem}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .7rem;
+  cursor:pointer;font-size:.8rem;font-family:inherit;color:var(--ink-2);transition:.2s;
+  display:inline-flex;align-items:center;gap:.3rem;font-weight:700;
+}
+.icon-btn:hover{border-color:var(--brand-3);color:var(--brand);background:var(--bg-2)}
+.icon-btn.liked{background:var(--accent-2);border-color:var(--accent);color:#a24a5f}
+.icon-btn.saved{background:#e5f1ec;border-color:var(--ok);color:var(--ok)}
+.empty-tip{text-align:center;color:var(--muted);padding:2rem;grid-column:1/-1}
+
+/* 流程 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.step{
+  background:linear-gradient(180deg,#fff,#faf8ff);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.4rem;position:relative;box-shadow:var(--shadow);
+  transition:.28s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow-2)}
+.step-num{
+  font-size:2rem;font-weight:900;color:var(--brand-3);line-height:1;margin-bottom:.5rem;
+}
+.step h3{font-size:1rem}
+.step p{font-size:.9rem;margin:0}
+
+/* 面板 / FAQ */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;box-shadow:var(--shadow);
+}
+.checklist{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.75rem}
+.checklist li{display:flex;gap:.7rem;font-size:.94rem;color:var(--ink-2)}
+.checklist li::before{
+  content:"✓";flex:0 0 22px;height:22px;border-radius:50%;background:var(--bg-2);
+  color:var(--brand);font-size:.78rem;font-weight:900;display:grid;place-items:center;margin-top:.28rem;
+}
+.faq{display:grid;gap:.8rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.2rem;
+  font-family:inherit;font-size:.98rem;font-weight:750;color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .sign{
+  flex:0 0 26px;height:26px;border-radius:50%;background:var(--bg-2);color:var(--brand);
+  display:grid;place-items:center;font-weight:900;font-size:.9rem;transition:.25s;
+}
+.faq-item.open .sign{background:var(--brand);color:#fff;transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .32s ease;
+  padding:0 1.2rem;font-size:.93rem;color:var(--ink-2);
+}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1.1rem}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:1.6rem;display:grid;gap:1.3rem}
+.timeline::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4rem;width:2px;background:var(--brand-3)}
+.tl-item{position:relative}
+.tl-item::before{
+  content:"";position:absolute;left:-1.28rem;top:.55rem;width:12px;height:12px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.tl-item time{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.5px}
+.tl-item h3{font-size:1rem;margin:.2rem 0 .3rem}
+.tl-item p{font-size:.92rem;margin:0}
+
+/* 评价 */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.quote{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:.28s;
+}
+.quote:hover{transform:translateY(-5px);box-shadow:var(--shadow-2)}
+.quote p{font-size:.93rem;color:var(--ink-2)}
+.who{display:flex;align-items:center;gap:.7rem;margin-top:1rem}
+.avatar{
+  width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--brand-3),var(--accent-2));
+  display:grid;place-items:center;font-weight:800;color:var(--brand);font-size:.9rem;flex:0 0 40px;
+}
+.who b{display:block;font-size:.9rem}
+.who span{font-size:.78rem;color:var(--muted)}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#4a3c73,var(--brand) 55%,#8a6fb8);
+  color:#fff;border-radius:26px;padding:2.8rem 1.6rem;text-align:center;
+  box-shadow:var(--shadow-2);margin:0 auto;
+}
+.cta h2{color:#fff}
+.cta p{color:#e9e3f7;max-width:640px;margin:0 auto 1.6rem}
+.cta-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+/* Footer */
+footer{background:#2a2438;color:#cfc7e2;padding:3rem 0 1.4rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:.8rem}
+footer a{color:#cfc7e2;font-size:.9rem}
+footer a:hover{color:#fff}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.foot-note{
+  margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  font-size:.82rem;color:#9c93b5;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;
+}
+
+/* Toast & Modal */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,140%);
+  background:#2a2438;color:#fff;padding:.75rem 1.3rem;border-radius:999px;
+  font-size:.9rem;font-weight:700;z-index:200;box-shadow:var(--shadow-2);
+  transition:transform .32s cubic-bezier(.2,.8,.3,1);pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(34,29,46,.55);display:none;place-items:center;
+  z-index:210;padding:1.2rem;backdrop-filter:blur(3px);
+}
+.modal.open{display:grid}
+.modal-box{
+  background:#fff;border-radius:22px;padding:1.8rem;max-width:460px;width:100%;
+  box-shadow:var(--shadow-2);animation:pop .28s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box h3{margin-bottom:.6rem}
+.modal-box p{font-size:.93rem}
+.modal-close{
+  margin-top:1rem;display:flex;justify-content:flex-end;gap:.6rem;
+}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow-2);opacity:0;visibility:hidden;transition:.3s;z-index:120;
+}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{background:var(--accent)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:520px;margin:0 auto}
+  .cards,.story-grid,.quotes{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .metrics-grid{grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  .split{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  html{scroll-padding-top:66px}
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.7rem 1.2rem 1rem;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem}
+  .nav a{padding:.6rem .8rem;border-radius:12px}
+  section{padding:3rem 0}
+  .cards,.story-grid,.quotes,.steps{grid-template-columns:1fr}
+  .hero{padding:2.4rem 0 3rem}
+  .hero-stats{gap:1.2rem}
+  .foot-grid{grid-template-columns:1fr}
+  .toolbar{justify-content:flex-start}
+  .field{width:100%}
+  .field input,.field select{width:100%;min-width:0}
+  .cta{padding:2.2rem 1.1rem;border-radius:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="完美小受养成系统 首页">
+      <span class="logo-mark" aria-hidden="true">养</span>
+      完美小受养成系统
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">系统简介</a></li>
+        <li><a href="#features">核心玩法</a></li>
+        <li><a href="#stories">剧情库</a></li>
+        <li><a href="#flow">养成流程</a></li>
+        <li><a href="#guide">设定指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">立即体验</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span> 2026 冬季版本 · 全新剧情线已上线</span>
+        <h1>在<em>完美小受养成系统</em>里，把角色养成玩成一场沉浸式叙事</h1>
+        <p class="lead">完美小受养成系统以角色设定、剧情分支与关系推进为核心，把「塑造一个人物」拆解成可感知、可存档、可反复打磨的步骤。你可以决定性格底色、表达方式与关系节奏，让每一次互动都产生真实回响。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#stories">浏览剧情库</a>
+          <a class="btn btn-ghost" href="#flow">了解养成流程</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>128+</b><span>可存档剧情线</span></div>
+          <div class="stat"><b>36</b><span>角色性格模板</span></div>
+          <div class="stat"><b>2.4 万</b><span>创作者参与共创</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80" alt="完美小受养成系统中的夜景剧情场景，角色在灯光下展开互动">
+        </div>
+        <div class="float-chip chip-a"><span aria-hidden="true">🎭</span> 性格模板已加载</div>
+        <div class="float-chip chip-b"><span aria-hidden="true">✦</span> 分支剧情 12 条</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics" aria-label="系统运行数据">
+    <div class="wrap metrics-grid">
+      <div><b>96.4%</b><span>剧情分支满意度</span></div>
+      <div><b>420 万</b><span>累计互动次数</span></div>
+      <div><b>7 步</b><span>角色建档流程</span></div>
+      <div><b>4.8 / 5</b><span>用户综合评分</span></div>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">系统简介</span>
+        <h2>完美小受养成系统是什么</h2>
+        <p class="lead">它不是单一的剧情播放器，而是一套围绕「角色成长」搭建的互动叙事框架。系统把人物拆成性格、表达、关系与选择四个维度，让玩家在推进剧情的同时持续塑造角色。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">一</div>
+          <h3>性格底色可配置</h3>
+          <p>从温和、倔强、敏感到傲娇，系统提供 36 套基础性格模板。你可以自由组合外显与内隐特质，让角色在相同场景下给出完全不同的反应。</p>
+          <p class="kv">适用：角色建档 / 二次创作</p>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">二</div>
+          <h3>剧情分支即时生成</h3>
+          <p>每一次选择都会写入存档，影响后续对话语气、关系进度与结局走向。完美小受养成系统的分支引擎会在关键节点提示可用路径，避免走偏。</p>
+          <p class="kv">适用：主线推进 / 隐藏结局</p>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">三</div>
+          <h3>关系节奏由你掌控</h3>
+          <p>亲密、试探、疏离、默契四种关系状态可平滑切换。系统不强制推进节奏，而是根据你的互动频率与选择偏好给出节奏建议。</p>
+          <p class="kv">适用：慢热向 / 高浓度向</p>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">四</div>
+          <h3>沉浸式文本体验</h3>
+          <p>对话、旁白与内心独白分层呈现，阅读节奏可调。系统支持夜间模式与字号缩放，长时间阅读也不易疲劳，适合慢慢体会角色变化。</p>
+          <p class="kv">适用：长篇阅读 / 夜间体验</p>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">五</div>
+          <h3>创作与共创并存</h3>
+          <p>你可以基于官方模板创作自己的剧情线，也可以使用他人的公开设定继续扩写。优秀作品会进入精选库，被更多玩家看到。</p>
+          <p class="kv">适用：同人扩写 / 活动投稿</p>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">六</div>
+          <h3>成长数值可视化</h3>
+          <p>信任、默契、表达、勇气四项指标以柔和图表呈现，帮助创作者与玩家理解角色每一步变化的原因，而不是只看到一个结果。</p>
+          <p class="kv">适用：养成复盘 / 数据分析</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">核心玩法</span>
+        <h2>完美小受养成系统的四层玩法结构</h2>
+        <p class="lead">从建档到关系推进，每一层玩法都对应一个可反复使用的模块，组合起来形成完整体验。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">01</div>
+          <h3>角色建档</h3>
+          <p>填写基础身份、性格倾向与表达习惯，系统据此生成初始对话风格与反应阈值。建档越细致，后续剧情越贴合。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">02</div>
+          <h3>关系铺设</h3>
+          <p>选择相遇场景与初始关系距离，系统会分配对应的前情背景。慢热设定可获得更长的铺垫章节，高浓度设定则更快进入关键节点。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">03</div>
+          <h3>剧情推进</h3>
+          <p>在关键节点做出选择，完美小受养成系统会即时更新角色状态与关系数值，并解锁新的对话素材与场景描写。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">04</div>
+          <h3>回顾与打磨</h3>
+          <p>章节结束后可回看完整选择轨迹，标记最喜欢的段落，或基于当前设定重新开始一条平行线，比较不同选择带来的差异。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">剧情库</span>
+        <h2>精选剧情线与角色设定</h2>
+        <p class="lead">以下剧情线均支持关键词筛选与前端即时过滤，点击卡片上的按钮可记录你的喜欢与收藏状态。</p>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="剧情筛选工具">
+        <div class="field">
+          <label for="searchInput" class="kv">搜索</label>
+          <input id="searchInput" type="search" placeholder="输入剧情名或标签" aria-label="搜索剧情线">
+        </div>
+        <div class="field">
+          <label for="sortSelect" class="kv">排序</label>
+          <select id="sortSelect" aria-label="排序方式">
+            <option value="default">默认推荐</option>
+            <option value="hot">热度优先</option>
+            <option value="new">最新上线</option>
+          </select>
+        </div>
+        <button class="chip-filter active" data-cat="all" type="button">全部</button>
+        <button class="chip-filter" data-cat="校园" type="button">校园</button>
+        <button class="chip-filter" data-cat="都市" type="button">都市</button>
+        <button class="chip-filter" data-cat="古风" type="button">古风</button>
+        <button class="chip-filter" data-cat="悬疑" type="button">悬疑</button>
+      </div>
+
+      <div class="story-grid" id="storyGrid">
+        <article class="story" data-cat="校园" data-title="雨停之前" data-hot="98" data-new="12">
+          <div class="story-thumb">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" alt="校园剧情线《雨停之前》的教室场景，主角在窗边等待对方">
+          </div>
+          <div class="story-body">
+            <div class="tagrow"><span class="tag">校园</span><span class="tag">慢热</span></div>
+            <h3>雨停之前</h3>
+            <p>转学生与同桌在一场突如其来的大雨里分享了同一把伞。角色性格偏内向，需要玩家用耐心的对话逐步打开他的心防，解锁第三周后的独白章节。</p>
+            <div class="story-meta">
+              <span>热度 98</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ <span data-count="42">42</span></button>
+                <button class="icon-btn" type="button" data-save aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" data-cat="都市" data-title="凌晨四点的便利店" data-hot="91" data-new="9">
+          <div class="story-thumb">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="都市剧情线《凌晨四点的便利店》的夜间街景，灯光温暖">
+          </div>
+          <div class="story-body">
+            <div class="tagrow"><span class="tag">都市</span><span class="tag">治愈</span></div>
+            <h3>凌晨四点的便利店</h3>
+            <p>夜班店员与常客之间隔着收银台的距离。剧情围绕夜间对话展开，完美小受养成系统的关系数值会随陪伴次数增长，触发隐藏的「夜班结束」结局。</p>
+            <div class="story-meta">
+              <span>热度 91</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ <span data-count="37">37</span></button>
+                <button class="icon-btn" type="button" data-save aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" data-cat="古风" data-title="灯下寄书" data-hot="88" data-new="7">
+          <div class="story-thumb">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="古风剧情线《灯下寄书》的书案与灯火，角色正在写信">
+          </div>
+          <div class="story-body">
+            <div class="tagrow"><span class="tag">古风</span><span class="tag">书信</span></div>
+            <h3>灯下寄书</h3>
+            <p>以书信为载体的双线叙事，角色的表达方式被限定为书信体。玩家需要在措辞之间权衡真诚与保留，系统会据此调整对方的回信语气。</p>
+            <div class="story-meta">
+              <span>热度 88</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ <span data-count="29">29</span></button>
+                <button class="icon-btn" type="button" data-save aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" data-cat="悬疑" data-title="未寄出的第七封信" data-hot="84" data-new="11">
+          <div class="story-thumb">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" alt="悬疑剧情线《未寄出的第七封信》的旧信件与书桌细节">
+          </div>
+          <div class="story-body">
+            <div class="tagrow"><span class="tag">悬疑</span><span class="tag">解谜</span></div>
+            <h3>未寄出的第七封信</h3>
+            <p>角色看上去温和顺从，却在六封信里留下了截然不同的线索。玩家需要结合前后文判断真实动机，完美小受养成系统会在结尾给出动机解析。</p>
+            <div class="story-meta">
+              <span>热度 84</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ <span data-count="33">33</span></button>
+                <button class="icon-btn" type="button" data-save aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" data-cat="校园" data-title="社团招新那天" data-hot="76" data-new="8">
+          <div class="story-thumb">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=80" alt="校园剧情线《社团招新那天》的活动教室，角色在摊位前交谈">
+          </div>
+          <div class="story-body">
+            <div class="tagrow"><span class="tag">校园</span><span class="tag">群像</span></div>
+            <h3>社团招新那天</h3>
+            <p>轻松明快的一日限定剧情，角色在社团招新现场被反复搭话。适合第一次接触完美小受养成系统的玩家，用来熟悉建档与选项的基本逻辑。</p>
+            <div class="story-meta">
+              <span>热度 76</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ <span data-count="21">21</span></button>
+                <button class="icon-btn" type="button" data-save aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" data-cat="都市" data-title="合租第一周" data-hot="72" data-new="6">
+          <div class="story-thumb">
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="都市剧情线《合租第一周》的客厅场景，阳光透过窗帘">
+          </div>
+          <div class="story-body">
+            <div class="tagrow"><span class="tag">都市</span><span class="tag">日常</span></div>
+            <h3>合租第一周</h3>
+            <p>以生活琐事铺陈的日常线，剧情推进依赖细节选择。角色对边界感极为敏感，过高或过低的互动频率都会影响关系走向，考验玩家的分寸把握。</p>
+            <div class="story-meta">
+              <span>热度 72</span>
+              <div class="actions">
+                <button class="icon-btn" type="button" data-like aria-pressed="false">♡ <span data-count="18">18</span></button>
+                <button class="icon-btn" type="button" data-save aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip" hidden>没有符合条件的剧情线，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <section id="flow" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">养成流程</span>
+        <h2>一条剧情线是怎样被养成的</h2>
+        <p class="lead">从灵感到成稿，完美小受养成系统把创作拆成可见的七个步骤，每一步都有明确的产出物。</p>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3>七步成线</h3>
+          <ul class="checklist">
+            <li><b>定调：</b>确定角色的性格底色与核心矛盾，避免后期人设漂移。</li>
+            <li><b>建档：</b>填写表达习惯、底线与在意的事，系统生成基础对话风格。</li>
+            <li><b>铺场：</b>设定相遇场景与初始关系距离，锁定前情背景。</li>
+            <li><b>设节点：</b>在关键位置放 3～5 个决策点，保证分支有实质差异。</li>
+            <li><b>写分支：</b>每条分支至少一个专属场景，避免选项只改数值。</li>
+            <li><b>调数值：</b>校准信任、默契、表达、勇气四项指标的增长曲线。</li>
+            <li><b>收尾：</b>设计一个主结局与至少一个隐藏结局，完成闭环。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>数值说明</h3>
+          <p><b>信任</b>决定角色是否愿意说出真实想法，也是解锁独白章节的前提。</p>
+          <p><b>默契</b>影响对话中「不必多说」的省略表达，数值越高，文字越简洁。</p>
+          <p><b>表达</b>反映角色主动倾诉的意愿，过低时角色会选择回避话题。</p>
+          <p><b>勇气</b>影响角色在关键时刻能否坚持自己的选择，是隐藏结局的关键指标。</p>
+          <p class="kv">提示：四项指标并非越高越好，部分剧情需要保留一定的张力空间。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">设定指南</span>
+        <h2>让角色更可信的设定方法</h2>
+        <p class="lead">很多初稿看起来单薄，不是文字问题，而是设定缺少支撑。以下经验来自完美小受养成系统的创作社群。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <time>方法一 · 先写弱点</time>
+          <h3>把「可能出错的地方」写在最前面</h3>
+          <p>顺着人物性格往下推演时，先列出他在压力下会如何反应、会回避什么话题。弱点越具体，后续的每一次选择才越有说服力，角色的顺从或坚持也就有了来处。</p>
+        </div>
+        <div class="tl-item">
+          <time>方法二 · 限制表达</time>
+          <h3>给角色一个表达上限</h3>
+          <p>如果角色不擅长直接说出口，就让他用动作、停顿或转移话题来替代。表达受限会让玩家更主动地去揣摩，关系的推进也因此显得珍贵。</p>
+        </div>
+        <div class="tl-item">
+          <time>方法三 · 留出沉默</time>
+          <h3>关键场景适当留白</h3>
+          <p>不必把每个心理活动都写满。在情绪浓度最高的位置留一段空白，让玩家自行补完，往往比大段描写更能留下印象。</p>
+        </div>
+        <div class="tl-item">
+          <time>方法四 · 前后呼应</time>
+          <h3>用一个物件串起整条线</h3>
+          <p>一把伞、一封信、一张旧车票，都可以成为跨章节的锚点。完美小受养成系统的剧情回顾页会自动标出这些重复出现的关键物件。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="玩家评价" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">玩家评价</span>
+        <h2>他们在完美小受养成系统里的体验</h2>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote><p>“以前写同人总是写不满，现在用系统的建档流程，先把性格和底线写清楚，后面的对话自己就顺起来了。”</p></blockquote>
+          <figcaption class="who"><span class="avatar" aria-hidden="true">林</span><span><b>林知夏</b><span>剧情创作者</span></span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>“最喜欢它不催节奏。慢热线的铺垫很长，但每次关系数值的小幅变化都让人清楚地感受到进步。”</p></blockquote>
+          <figcaption class="who"><span class="avatar" aria-hidden="true">许</span><span><b>许一舟</b><span>长线玩家</span></span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>“数值图表很克制，不会把体验变成刷分。分支的差异是真实存在的，回看选择轨迹时挺有意思。”</p></blockquote>
+          <figcaption class="who"><span class="avatar" aria-hidden="true">沈</span><span><b>沈清和</b><span>社区共创参与者</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">常见问题</span>
+        <h2>关于完美小受养成系统的疑问</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">第一次使用需要准备什么？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>准备好一个角色名字与基本身份即可。性格模板可以稍后再调整，系统支持随时回改；建议先从「社团招新那天」这条轻量剧情线熟悉建档流程。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">选择不同会改变结局吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>会。关键节点的选择会写入关系数值与剧情标记，既影响中段对话语气，也决定能否进入隐藏结局。每条线都有一条主结局和至少一条隐藏结局。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以自己创作并投稿吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。创作者可在系统内新建剧情线，填写设定并设置决策点，完成后提交审核。通过审核的作品会进入公开剧情库，被更多玩家体验和收藏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">数值刷满会有什么影响？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>并非所有数值都适合拉满。部分剧情需要保留一定的张力，例如表达值过高可能让角色过早说出口，反而错过更完整的铺垫章节。建议结合剧情提示权衡。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">存档能保留多久？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>账号存档长期保留，本地临时存档在清理浏览器数据后会被移除。建议在关键节点手动标记存档，方便之后回看。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" style="padding-top:1rem;padding-bottom:4rem">
+    <div class="wrap">
+      <div class="cta">
+        <span class="section-tag" style="background:rgba(255,255,255,.18);color:#fff">立即体验</span>
+        <h2>开始你的第一条完美小受养成系统剧情线</h2>
+        <p>从一份性格设定开始，把角色的每一次犹豫与靠近都写进存档。系统支持多线并行，你可以在同一角色上尝试完全不同的关系走向。</p>
+        <div class="cta-actions">
+          <button class="btn btn-accent" type="button" id="startBtn">创建角色档案</button>
+          <button class="btn btn-ghost" type="button" id="shareBtn">复制页面链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>完美小受养成系统</h4>
+        <p style="color:#b9b0d0;font-size:.9rem">以角色塑造为核心的沉浸式互动叙事平台，专注性格设定、剧情分支与关系推进的细腻表达。</p>
+        <div class="tagrow" style="margin-top:.9rem">
+          <span class="tag" style="background:rgba(255,255,255,.14);color:#e6dff5">角色养成</span>
+          <span class="tag" style="background:rgba(255,255,255,.14);color:#e6dff5">互动剧情</span>
+          <span class="tag" style="background:rgba(255,255,255,.14);color:#e6dff5">创作共创</span>
+        </div>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#intro">系统简介</a></li>
+          <li><a href="#features">核心玩法</a></li>
+          <li><a href="#stories">剧情库</a></li>
+          <li><a href="#flow">养成流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容专区</h4>
+        <ul>
+          <li><a href="#guide">设定指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">立即体验</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <ul>
+          <li><a href="#intro">品牌理念</a></li>
+          <li><a href="#stories">精选内容</a></li>
+          <li><a href="#join">合作与投稿</a></li>
+          <li><a href="#faq">使用帮助</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 完美小受养成系统 · 保留所有权利</span>
+      <span>更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">创建角色档案</h3>
+    <p id="modalBody">档案创建入口已准备就绪。填写角色姓名、性格底色与初始关系距离后，系统会为你生成第一段对话场景。</p>
+    <div class="modal-close">
+      <button class="btn btn-ghost sm" type="button" data-close>稍后再说</button>
+      <button class="btn btn-primary sm" type="button" data-close>知道了</button>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 剧情筛选 + 搜索 + 排序 */
+  var grid = document.getElementById('storyGrid');
+  var stories = Array.prototype.slice.call(grid.querySelectorAll('.story'));
+  var searchInput = document.getElementById('searchInput');
+  var sortSelect = document.getElementById('sortSelect');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip-filter'));
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    stories.forEach(function(el){
+      var cat = el.getAttribute('data-cat');
+      var title = el.getAttribute('data-title').toLowerCase();
+      var text = el.textContent.toLowerCase();
+      var catOk = (currentCat === 'all') || (cat === currentCat);
+      var qOk = !q || title.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = catOk && qOk;
+      el.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible > 0;
+  }
+
+  function applySort(){
+    var mode = sortSelect.value;
+    var sorted = stories.slice();
+    if(mode === 'hot'){
+      sorted.sort(function(a,b){ return Number(b.dataset.hot) - Number(a.dataset.hot); });
+    }else if(mode === 'new'){
+      sorted.sort(function(a,b){ return Number(b.dataset.new) - Number(a.dataset.new); });
+    }else{
+      sorted.sort(function(a,b){ return stories.indexOf(a) - stories.indexOf(b); });
+    }
+    sorted.forEach(function(el){ grid.appendChild(el); });
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  sortSelect.addEventListener('change', function(){ applySort(); applyFilter(); });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 & 收藏 */
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('[data-like]');
+    if(likeBtn){
+      var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+      var counter = likeBtn.querySelector('[data-count]');
+      var n = parseInt(counter.textContent, 10);
+      if(pressed){
+        counter.textContent = String(n - 1);
+        likeBtn.setAttribute('aria-pressed','false');
+        likeBtn.classList.remove('liked');
+        likeBtn.innerHTML = '♡ <span data-count="' + (n-1) + '">' + (n-1) + '</span>';
+      }else{
+        counter.textContent = String(n + 1);
+        likeBtn.setAttribute('aria-pressed','true');
+        likeBtn.classList.add('liked');
+        likeBtn.innerHTML = '♥ <span data-count="' + (n+1) + '">' + (n+1) + '</span>';
+      }
+      return;
+    }
+    var saveBtn = e.target.closest('[data-save]');
+    if(saveBtn){
+      var saved = saveBtn.getAttribute('aria-pressed') === 'true';
+      saveBtn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      saveBtn.classList.toggle('saved', !saved);
+      saveBtn.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+      showToast(saved ? '已取消收藏' : '已加入收藏夹');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 弹窗 */
+  var modal = document.getElementById('modal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  function openModal(title, body){
+    modalTitle.textContent = title;
+    modalBody.textContent = body;
+    modal.classList.add('open');
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+  document.getElementById('startBtn').addEventListener('click', function(){
+    openModal('创建角色档案', '档案创建入口已准备就绪。填写角色姓名、性格底色与初始关系距离后，系统会为你生成第一段对话场景。');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal || e.target.hasAttribute('data-close')) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  /* 复制链接 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }, function(){ showToast('复制失败，请手动复制地址栏'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('页面链接已复制'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); })
+    .filter(function(s){ return s; });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "完美小受养成系统",
+  "url": "https://example.com/wanmei-xiaoshou-yangcheng-xitong/",
+  "description": "完美小受养成系统是一款融合角色塑造、剧情互动与成长养成的沉浸式体验系统，提供角色设定、剧情分支、互动玩法和社区共创。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://example.com/wanmei-xiaoshou-yangcheng-xitong/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "完美小受养成系统",
+  "url": "https://example.com/",
+  "slogan": "让角色塑造成为一场沉浸式叙事",
+  "sameAs": [
+    "https://example.com/community",
+    "https://example.com/stories"
+  ]
+}
+</script>
+</body>
+</html>
